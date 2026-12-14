@@ -67,7 +67,7 @@ namzy --count 5 --seed 42
 
 CLI flags:
 
-| Flag | Description |
-| --- | --- |
-| `--count <COUNT>` | Print the requested number of names. Defaults to `1`. |
-| `--seed <SEED>` | Seed the generator. For multiple names, each item increments the seed. |
+| Flag              | Description                                                            |
+| ----------------- | ---------------------------------------------------------------------- |
+| `--count <COUNT>` | Print the requested number of names. Defaults to `1`.                  |
+| `--seed <SEED>`   | Seed the generator. For multiple names, each item increments the seed. |

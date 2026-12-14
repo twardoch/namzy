@@ -38,8 +38,8 @@ Namzy picks one geographic word and one common word from the shared bundled list
 
 Available options:
 
-| Option | Type | Default | Description |
-| --- | --- | --- | --- |
+| Option | Type     | Default           | Description                               |
+| ------ | -------- | ----------------- | ----------------------------------------- |
 | `seed` | `number` | current timestamp | Seed the offline pseudo-random generator. |
 
 The package also exports `joinClean`, `mangle`, `mulberry32`, `GEO`, and `COMMON` for lower-level use.
@@ -54,7 +54,7 @@ npx @twardoch/namzy --count 5
 
 CLI flags:
 
-| Flag | Description |
-| --- | --- |
-| `--count <N>` | Print `N` names. Defaults to `1`. |
-| `--help`, `-h` | Show help. |
+| Flag           | Description                       |
+| -------------- | --------------------------------- |
+| `--count <N>`  | Print `N` names. Defaults to `1`. |
+| `--help`, `-h` | Show help.                        |

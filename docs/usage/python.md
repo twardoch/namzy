@@ -64,7 +64,7 @@ uvx namzy --count 5
 
 CLI flags:
 
-| Flag | Description |
-| --- | --- |
-| `--count N` | Print `N` names. Defaults to `1`. |
+| Flag         | Description                                                            |
+| ------------ | ---------------------------------------------------------------------- |
+| `--count N`  | Print `N` names. Defaults to `1`.                                      |
 | `--seed INT` | Seed the generator. For multiple names, each item increments the seed. |

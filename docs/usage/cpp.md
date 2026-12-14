@@ -43,10 +43,10 @@ namzy-cpp/build/namzy --count 5 --seed 42
 
 CLI flags:
 
-| Flag | Description |
-| --- | --- |
+| Flag        | Description                       |
+| ----------- | --------------------------------- |
 | `--count N` | Print `N` names. Defaults to `1`. |
-| `--seed N` | Seed the generator. |
+| `--seed N`  | Seed the generator.               |
 
 ## Use from Qt 5 code
 

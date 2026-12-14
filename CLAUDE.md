@@ -28,10 +28,11 @@ Rotations are **syllable-based**: ~150 safe rewrites stored in `data/rotations.t
 Bad-seam list in `data/badseams.txt` rejects candidates whose junction window (±2 chars around the seam) contains a doubled-identical-vowel sound (`aa`, `ee`, `ii`, `oo`, `uu`, `yy`, `iy`, `yi`).
 
 Steps:
+
 1. Pick **two stems** at random.
-2. Concatenate. Validate: length ≤ 12, no triple identical letter anywhere, no bad-seam at the junction. Retry up to 8 times.
-3. Find every position where a rotation rule matches; apply **exactly one** at a randomly chosen match.
-4. Capitalize the first letter.
+1. Concatenate. Validate: length ≤ 12, no triple identical letter anywhere, no bad-seam at the junction. Retry up to 8 times.
+1. Find every position where a rotation rule matches; apply **exactly one** at a randomly chosen match.
+1. Capitalize the first letter.
 
 Seeded by current timestamp or caller-supplied integer. ASCII only.
 
@@ -68,7 +69,6 @@ License is MIT for the whole project.
 - The top-level `README.md` should describe the shared contract above and link to each subpackage; per-language READMEs cover install/usage for that ecosystem.
 - Resist adding shared tooling, a monorepo manager, or a build orchestrator — the spec wants four independent packages, not a coordinated build.
 
-
 <claude-mem-context>
 # Recent Activity
 
@@ -76,8 +76,8 @@ License is MIT for the whole project.
 
 ### May 15, 2026
 
-| ID | Time | T | Title | Read |
-|----|------|---|-------|------|
-| #7063 | 3:14 PM | ✅ | Top-level README.md created for namzy repository | ~506 |
-| #7061 | " | ✅ | CLAUDE.md documentation initialized for namzy project | ~493 |
-</claude-mem-context>
+| ID                    | Time    | T   | Title                                                 | Read |
+| --------------------- | ------- | --- | ----------------------------------------------------- | ---- |
+| #7063                 | 3:14 PM | ✅  | Top-level README.md created for namzy repository      | ~506 |
+| #7061                 | "       | ✅  | CLAUDE.md documentation initialized for namzy project | ~493 |
+| </claude-mem-context> |         |     |                                                       |      |

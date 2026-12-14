@@ -19,7 +19,7 @@ Each implementation follows the same basic contract:
 
 Choose a language:
 
-- [JavaScript]({{ '/usage/javascript/' | relative_url }})
-- [Python]({{ '/usage/python/' | relative_url }})
-- [Rust]({{ '/usage/rust/' | relative_url }})
-- [C++]({{ '/usage/cpp/' | relative_url }})
+- \[JavaScript\]({{ '/usage/javascript/' | relative_url }})
+- \[Python\]({{ '/usage/python/' | relative_url }})
+- \[Rust\]({{ '/usage/rust/' | relative_url }})
+- \[C++\]({{ '/usage/cpp/' | relative_url }})

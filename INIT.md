@@ -7,13 +7,13 @@
 Every name is a single fused token that *looks* like one word but is two words spliced together and then mangled:
 
 1. **Always two-words-fused.** Pick word 1 + word 2 from the vocabulary, lowercase both.
-2. **Junction cleanup at the seam.** Up to two passes:
+1. **Junction cleanup at the seam.** Up to two passes:
    - if `last(word1) == first(word2)` → drop `first(word2)`
    - else if both are vowels (`a e i o u y`) → drop `first(word2)`
-3. **Concatenate** without separator.
-4. **Consonant rotation** (case-preserving), applied per letter:
+1. **Concatenate** without separator.
+1. **Consonant rotation** (case-preserving), applied per letter:
    `c→q · f→v · k→c · q→k · s→z · z→s · v→f · w→u`
-5. **Capitalize first letter only.**
+1. **Capitalize first letter only.**
 
 Each implementation is seeded by the current timestamp (or a caller-supplied integer). Vocabulary uses basic `A–Za–z` only — geographic names + common Latin-alphabet words.
 

@@ -66,10 +66,14 @@ def update_python(version: str) -> None:
     init_file = ROOT / "namzy-py" / "src" / "namzy" / "__init__.py"
 
     text = read_text(pyproject)
-    if re.search(r'^version = ', text, flags=re.MULTILINE):
-        text = replace_once(text, r'^version = ".*"$', 'dynamic = ["version"]', pyproject)
+    if re.search(r"^version = ", text, flags=re.MULTILINE):
+        text = replace_once(
+            text, r'^version = ".*"$', 'dynamic = ["version"]', pyproject
+        )
     elif 'dynamic = ["version"]' not in text:
-        raise SystemExit(f"Could not find project version or dynamic version in {pyproject}")
+        raise SystemExit(
+            f"Could not find project version or dynamic version in {pyproject}"
+        )
     text = replace_once(
         text,
         r'^path = "src/namzy/.*"$',
@@ -84,7 +88,9 @@ def update_python(version: str) -> None:
     )
 
     init_text = read_text(init_file)
-    init_text = re.sub(r'^__version__ = ".*"\n\n', '', init_text, count=1, flags=re.MULTILINE)
+    init_text = re.sub(
+        r'^__version__ = ".*"\n\n', "", init_text, count=1, flags=re.MULTILINE
+    )
     if "from .__version__ import __version__" not in init_text:
         marker = "from ._wordlist import COMMON, GEO\n"
         replacement = (
@@ -92,12 +98,14 @@ def update_python(version: str) -> None:
             "try:\n"
             "    from .__version__ import __version__\n"
             "except ModuleNotFoundError:\n"
-            "    __version__ = \"0+unknown\"\n"
+            '    __version__ = "0+unknown"\n'
         )
         if marker not in init_text:
             raise SystemExit(f"Could not insert __version__ import in {init_file}")
         init_text = init_text.replace(marker, replacement, 1)
-    init_text = init_text.replace('__all__ = ["generate"]', '__all__ = ["generate", "__version__"]')
+    init_text = init_text.replace(
+        '__all__ = ["generate"]', '__all__ = ["generate", "__version__"]'
+    )
     write_text(init_file, init_text)
 
 
@@ -115,12 +123,15 @@ def update_cpp(version: str) -> None:
     cmake_text = read_text(cmake)
     cmake_text = replace_once(
         cmake_text,
-        r'^project\(namzy VERSION [^ ]+ LANGUAGES CXX\)$',
-        f'project(namzy VERSION {version} LANGUAGES CXX)',
+        r"^project\(namzy VERSION [^ ]+ LANGUAGES CXX\)$",
+        f"project(namzy VERSION {version} LANGUAGES CXX)",
         cmake,
     )
     if "target_compile_definitions" not in cmake_text:
-        cmake_text = cmake_text.rstrip() + '\n\ntarget_compile_definitions(namzy PRIVATE NAMZY_VERSION="${PROJECT_VERSION}")\n'
+        cmake_text = (
+            cmake_text.rstrip()
+            + '\n\ntarget_compile_definitions(namzy PRIVATE NAMZY_VERSION="${PROJECT_VERSION}")\n'
+        )
     write_text(cmake, cmake_text)
 
     main_text = read_text(main_cpp)
@@ -128,7 +139,7 @@ def update_cpp(version: str) -> None:
         main_text = replace_once(
             main_text,
             r'app\.setApplicationVersion\(QStringLiteral\(".*"\)\);',
-            'app.setApplicationVersion(QStringLiteral(NAMZY_VERSION));',
+            "app.setApplicationVersion(QStringLiteral(NAMZY_VERSION));",
             main_cpp,
         )
     write_text(main_cpp, main_text)

@@ -34,10 +34,10 @@ cmake -S . -B build && cmake --build build
 
 ### Options
 
-| Flag | Default | Description |
-|------|---------|-------------|
-| `--count N` | `1` | Number of names to generate |
-| `--seed N` | timestamp | RNG seed for reproducibility |
+| Flag        | Default   | Description                  |
+| ----------- | --------- | ---------------------------- |
+| `--count N` | `1`       | Number of names to generate  |
+| `--seed N`  | timestamp | RNG seed for reproducibility |
 
 ## Notes
 

@@ -35,14 +35,15 @@ has_toc: false
 
 Choose the page for the language you use:
 
-- [JavaScript]({{ '/usage/javascript/' | relative_url }})
-- [Python]({{ '/usage/python/' | relative_url }})
-- [Rust]({{ '/usage/rust/' | relative_url }})
-- [C++]({{ '/usage/cpp/' | relative_url }})
+- \[JavaScript\]({{ '/usage/javascript/' | relative_url }})
+- \[Python\]({{ '/usage/python/' | relative_url }})
+- \[Rust\]({{ '/usage/rust/' | relative_url }})
+- \[C++\]({{ '/usage/cpp/' | relative_url }})
 
 All implementations return one fused name token. Namzy uses the same bundled 500 geographic words and 500 common words across every implementation, and can join them in either order. That makes 500,000 raw ordered source-word pairings before seam cleanup and seed-selected consonant rotation. Each generated name activates a seed-derived subset of 1 to 10 replacement rules, so some names use only a few swaps while others can use the full map.
 
 <script src="{{ '/namzy.js' | relative_url }}"></script>
+
 <script>
   const $ = (id) => document.getElementById(id);
   const out = $("out");

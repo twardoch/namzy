@@ -20,12 +20,12 @@ Two arrows fused into one signpost: two words joined into a single place.
 
 Four sibling packages, one per language, each independently publishable:
 
-| Folder       | Language        | Publishes to |
-|--------------|-----------------|--------------|
-| `namzy-ts/`  | TypeScript      | npm          |
-| `namzy-py/`  | Python          | PyPI         |
-| `namzy-rs/`  | Rust            | crates.io    |
-| `namzy-cpp/` | C++ (Qt5)       | (not published) |
+| Folder       | Language   | Publishes to    |
+| ------------ | ---------- | --------------- |
+| `namzy-ts/`  | TypeScript | npm             |
+| `namzy-py/`  | Python     | PyPI            |
+| `namzy-rs/`  | Rust       | crates.io       |
+| `namzy-cpp/` | C++ (Qt5)  | (not published) |
 
 The implementations are siblings, not a monorepo with shared code. Each follows its own ecosystem's conventions.
 
@@ -34,9 +34,9 @@ The implementations are siblings, not a monorepo with shared code. Each follows 
 All four implementations run the same four steps:
 
 1. **Two stems → one fused token.** Pick two stems at random and concatenate them. Stems are hand-curated across 12 discipline packs (cities, rivers, colors, adjectives, nouns, verbs, names, trees, birds, gems, weather, myth), each `≤2` syllables and `≤7` characters. The bundled, deduplicated list holds ~950 stems.
-2. **Reject ugly fusions.** Discard the candidate and retry (up to 8 times) if it exceeds 12 characters, repeats a letter three times in a row, or forms a bad seam at the junction — a doubled-identical-vowel sound (`aa ee ii oo uu yy iy yi`) in the `±2`-character window around the join.
-3. **One syllable rotation.** Find every spot where a rotation rule matches and apply exactly **one**, chosen at random. Rotations are syllable-preserving CV swaps (`pa→po`, `ti→ty`, `ki→ky` …) plus a few unambiguous letter swaps (`k↔q`, `c↔k`, `ph↔f`, `x↔ks`). There is no class-wide single-letter rotation.
-4. **Capitalize the first letter.**
+1. **Reject ugly fusions.** Discard the candidate and retry (up to 8 times) if it exceeds 12 characters, repeats a letter three times in a row, or forms a bad seam at the junction — a doubled-identical-vowel sound (`aa ee ii oo uu yy iy yi`) in the `±2`-character window around the join.
+1. **One syllable rotation.** Find every spot where a rotation rule matches and apply exactly **one**, chosen at random. Rotations are syllable-preserving CV swaps (`pa→po`, `ti→ty`, `ki→ky` …) plus a few unambiguous letter swaps (`k↔q`, `c↔k`, `ph↔f`, `x↔ks`). There is no class-wide single-letter rotation.
+1. **Capitalize the first letter.**
 
 Seeded by the current timestamp (`Date.now()` / `time_ns()` / system clock) by default; pass an integer seed for reproducible output. ASCII only, no network.
 
